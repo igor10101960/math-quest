@@ -1,0 +1,139 @@
+.records-screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 16px;
+  background-color: #1a1a2e;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 31px,
+      rgba(255,255,255,0.03) 31px,
+      rgba(255,255,255,0.03) 32px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 31px,
+      rgba(255,255,255,0.03) 31px,
+      rgba(255,255,255,0.03) 32px
+    );
+}
+
+.records-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 600px;
+  margin-bottom: 24px;
+}
+
+.records-title {
+  font-size: 14px;
+  color: #f0c040;
+  text-shadow: 2px 2px 0 #000;
+  letter-spacing: 2px;
+}
+
+/* Таблица */
+.rec-table {
+  width: 100%;
+  max-width: 580px;
+  background: #2a2a4a;
+  border-color: #f0c040;
+  padding: 0;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.rec-header {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.2fr;
+  background: #1a1a3a;
+  border-bottom: 4px solid #f0c040;
+}
+
+.rec-divider {
+  display: none;
+}
+
+.rec-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.2fr;
+  border-bottom: 2px solid #3a3a5a;
+}
+
+.rec-row:last-child {
+  border-bottom: none;
+}
+
+.rec-row-alt {
+  background: #252545;
+}
+
+.rec-cell {
+  padding: 14px 12px;
+  font-size: 9px;
+  color: #ccc;
+  display: flex;
+  align-items: center;
+  border-right: 2px solid #3a3a5a;
+  letter-spacing: 0.5px;
+}
+
+.rec-cell:last-child {
+  border-right: none;
+}
+
+/* Заголовочные ячейки */
+.rec-header .rec-cell {
+  color: #f0c040;
+  font-size: 10px;
+  justify-content: center;
+  letter-spacing: 1px;
+}
+
+.rec-header .rec-col-section {
+  justify-content: flex-start;
+}
+
+/* Колонки */
+.rec-col-section {
+  gap: 8px;
+}
+
+.rec-col-stars,
+.rec-col-diamonds,
+.rec-col-date {
+  justify-content: center;
+  color: #fff;
+}
+
+.rec-col-stars {
+  color: #f0c040;
+  font-size: 12px;
+}
+
+.rec-col-diamonds {
+  color: #7be8ff;
+  font-size: 12px;
+}
+
+.rec-col-date {
+  color: #aaa;
+  font-size: 8px;
+}
+
+.rec-emoji {
+  font-size: 16px;
+}
+
+.records-hint {
+  font-size: 7px;
+  color: #555;
+  letter-spacing: 1px;
+  text-align: center;
+}

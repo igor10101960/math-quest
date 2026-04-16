@@ -1,0 +1,58 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #1a1a2e;
+  font-family: 'Press Start 2P', monospace;
+  color: #ffffff;
+  min-height: 100vh;
+}
+
+/* Minecraft pixel border */
+.pixel-border {
+  border: 4px solid #000;
+  box-shadow: 4px 4px 0 #000;
+  image-rendering: pixelated;
+}
+
+/* Кнопка в стиле Minecraft */
+.mc-button {
+  display: inline-block;
+  padding: 14px 24px;
+  background-color: #7cb640;
+  color: #fff;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 12px;
+  border: none;
+  border-bottom: 4px solid #4a7a20;
+  border-right: 4px solid #4a7a20;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: transform 0.1s;
+  letter-spacing: 1px;
+}
+
+.mc-button:hover {
+  background-color: #8fd44a;
+  transform: scale(1.05);
+}
+
+.mc-button:active {
+  transform: translateY(2px);
+  border-bottom: 2px solid #4a7a20;
+}
+
+.mc-button.blue {
+  background-color: #4a90d9;
+  border-bottom-color: #2a6aaa;
+  border-right-color: #2a6aaa;
+}
+
+.mc-button.red {
+  background-color: #d94a4a;
+  border-bottom-color: #aa2a2a;
+  border-right-color: #aa2a2a;
+}

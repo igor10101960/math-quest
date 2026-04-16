@@ -1,0 +1,228 @@
+.arith-screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 16px;
+  background-color: #1a1a2e;
+}
+
+/* Верхняя панель */
+.arith-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 600px;
+  margin-bottom: 16px;
+}
+
+.arith-progress {
+  font-size: 9px;
+  color: #aaa;
+  letter-spacing: 1px;
+}
+
+.arith-stars {
+  font-size: 14px;
+  color: #f0c040;
+  letter-spacing: 1px;
+}
+
+/* Прогресс дома */
+.house-progress {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  width: 100%;
+  max-width: 600px;
+}
+
+.house-label {
+  font-size: 8px;
+  color: #aaa;
+  letter-spacing: 1px;
+}
+
+.house-blocks {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.house-block {
+  font-size: 18px;
+  transition: transform 0.3s;
+}
+
+.house-block.filled {
+  transform: scale(1.1);
+}
+
+/* Стив */
+.steve-area {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 16px;
+  min-height: 90px;
+}
+
+.steve-char {
+  font-size: 52px;
+}
+
+.steve-bubble {
+  position: absolute;
+  top: -10px;
+  left: 60px;
+  background: #2a2a4a;
+  border: 3px solid #7cb640;
+  padding: 8px 12px;
+  font-size: 8px;
+  color: #fff;
+  white-space: nowrap;
+  max-width: 220px;
+  white-space: normal;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.steve-bubble.correct {
+  border-color: #7cb640;
+  color: #7cb640;
+}
+
+.steve-bubble.wrong {
+  border-color: #d94a4a;
+  color: #d94a4a;
+}
+
+/* Анимации */
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-12px); }
+  60% { transform: translateY(-6px); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+.bounce .steve-char {
+  animation: bounce 0.6s ease;
+}
+
+.shake .steve-char {
+  animation: shake 0.5s ease;
+}
+
+/* Карточка задачи */
+.task-card {
+  background: #2a2a4a;
+  border-color: #f0c040;
+  padding: 24px 40px;
+  margin-bottom: 28px;
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+}
+
+.task-question {
+  font-size: 32px;
+  color: #f0c040;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+/* Варианты ответов */
+.choices-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.choice-btn {
+  background: #2a2a4a;
+  border-color: #4a4a7a;
+  color: #fff;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 22px;
+  padding: 20px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.choice-btn:hover {
+  background: #3a3a6a;
+  transform: scale(1.04);
+}
+
+.choice-btn.correct {
+  background: #2a5a2a;
+  border-color: #7cb640;
+  color: #7cb640;
+}
+
+.choice-btn.wrong {
+  background: #5a2a2a;
+  border-color: #d94a4a;
+  color: #d94a4a;
+}
+
+.choice-btn.dimmed {
+  opacity: 0.4;
+}
+
+/* Экран завершения */
+.game-over {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  background: #2a2a4a;
+  border-color: #f0c040;
+  padding: 40px 32px;
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+  margin-top: 60px;
+}
+
+.go-title {
+  font-size: 14px;
+  color: #f0c040;
+  letter-spacing: 2px;
+}
+
+.go-house {
+  font-size: 64px;
+}
+
+.go-score {
+  font-size: 20px;
+  color: #f0c040;
+}
+
+.go-msg {
+  font-size: 9px;
+  color: #aaa;
+  line-height: 2;
+}
+
+.go-buttons {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}

@@ -1,0 +1,251 @@
+.geo-screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 16px;
+  background-color: #1a1a2e;
+}
+
+/* Верхняя панель */
+.geo-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 600px;
+  margin-bottom: 16px;
+}
+
+.geo-section-title {
+  font-size: 10px;
+  color: #d9844a;
+  letter-spacing: 2px;
+}
+
+.geo-progress {
+  font-size: 9px;
+  color: #aaa;
+  letter-spacing: 1px;
+}
+
+.geo-stars {
+  font-size: 14px;
+  color: #f0c040;
+}
+
+/* Прогресс дома */
+.house-progress {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  width: 100%;
+  max-width: 600px;
+}
+
+.house-label {
+  font-size: 8px;
+  color: #aaa;
+  letter-spacing: 1px;
+}
+
+.house-blocks {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.house-block { font-size: 18px; transition: transform 0.3s; }
+.house-block.filled { transform: scale(1.1); }
+
+/* Стив */
+.steve-area {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 16px;
+  min-height: 90px;
+}
+
+.steve-char { font-size: 52px; }
+
+.steve-bubble {
+  position: absolute;
+  top: -10px;
+  left: 60px;
+  background: #2a2a4a;
+  border: 3px solid #d9844a;
+  padding: 8px 12px;
+  font-size: 8px;
+  color: #fff;
+  max-width: 220px;
+  white-space: normal;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.steve-bubble.correct { border-color: #7cb640; color: #7cb640; }
+.steve-bubble.wrong   { border-color: #d94a4a; color: #d94a4a; }
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  30%       { transform: translateY(-12px); }
+  60%       { transform: translateY(-6px); }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-8px); }
+  40%       { transform: translateX(8px); }
+  60%       { transform: translateX(-5px); }
+  80%       { transform: translateX(5px); }
+}
+
+.bounce .steve-char { animation: bounce 0.6s ease; }
+.shake .steve-char  { animation: shake 0.5s ease; }
+
+/* Карточка задачи */
+.geo-task-card {
+  background: #2a2a4a;
+  border-color: #d9844a;
+  padding: 20px 32px;
+  margin-bottom: 24px;
+  width: 100%;
+  max-width: 480px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.geo-question {
+  font-size: 10px;
+  color: #d9844a;
+  letter-spacing: 1px;
+  line-height: 1.8;
+}
+
+.geo-shape-name {
+  color: #f0c040;
+  font-size: 14px;
+}
+
+.geo-shape-display {
+  display: flex;
+  justify-content: center;
+}
+
+/* Текстовые варианты (Режим 1 и 2) */
+.geo-choices-text {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  width: 100%;
+  max-width: 440px;
+}
+
+.geo-choice-text {
+  background: #2a2a4a;
+  border-color: #4a4a7a;
+  color: #fff;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  padding: 16px 8px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  line-height: 1.6;
+}
+
+.geo-choice-text:hover  { background: #3a3a6a; transform: scale(1.04); }
+.geo-choice-text.correct { background: #2a5a2a; border-color: #7cb640; color: #7cb640; }
+.geo-choice-text.wrong   { background: #5a2a2a; border-color: #d94a4a; color: #d94a4a; }
+.geo-choice-text.dimmed  { opacity: 0.4; }
+
+/* Карточки с фигурами (Режим 3) */
+.geo-choices-shapes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  width: 100%;
+  max-width: 380px;
+}
+
+.geo-choice-shape {
+  background: #2a2a4a;
+  border-color: #4a4a7a;
+  padding: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.geo-choice-shape:hover  { background: #3a3a6a; transform: scale(1.04); }
+.geo-choice-shape.correct { background: #2a5a2a; border-color: #7cb640; }
+.geo-choice-shape.wrong   { background: #5a2a2a; border-color: #d94a4a; }
+.geo-choice-shape.dimmed  { opacity: 0.4; }
+
+/* Карточки выбора режима */
+.geo-mode-grid {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.geo-mode-card {
+  width: 180px;
+  background: #2a2a4a;
+  border-color: var(--mode-color);
+  padding: 24px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.geo-mode-card:hover { transform: translateY(-4px); background: #3a3a5a; }
+
+.geo-mode-emoji { font-size: 32px; margin-bottom: 12px; }
+
+.geo-mode-title {
+  font-size: 9px;
+  color: var(--mode-color);
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+  line-height: 1.8;
+}
+
+.geo-mode-desc {
+  font-size: 7px;
+  color: #888;
+  line-height: 2;
+}
+
+/* Экран завершения */
+.game-over {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  background: #2a2a4a;
+  border-color: #d9844a;
+  padding: 40px 32px;
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+  margin-top: 60px;
+}
+
+.go-title   { font-size: 14px; color: #d9844a; letter-spacing: 2px; }
+.go-house   { font-size: 64px; }
+.go-score   { font-size: 20px; color: #f0c040; }
+.go-msg     { font-size: 9px; color: #aaa; line-height: 2; }
+.go-buttons { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }

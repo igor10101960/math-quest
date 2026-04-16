@@ -1,0 +1,174 @@
+.house-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.house-label-top {
+  font-size: 8px;
+  color: #aaa;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.house {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Блоки */
+.block {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  border: 2px solid #000;
+  box-sizing: border-box;
+  image-rendering: pixelated;
+}
+
+.block.wall     { background: #8B6914; }
+.block.window   { background: #5a5a8a; }
+.block.window.lit { background: #f0e060; }
+.block.door     { background: #5a3a1a; font-size: 28px; }
+.block.ground   { background: #4a8a2a; border-color: #2a5a0a; }
+
+/* Ряды */
+.wall-row,
+.ground-row {
+  display: flex;
+}
+
+/* Стены */
+.house-walls {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.house-walls.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Крыша */
+.house-roof {
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.6s ease 0.2s, transform 0.6s ease 0.2s;
+}
+.house-roof.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.roof-triangle {
+  width: 0;
+  height: 0;
+  border-left: 112px solid transparent;
+  border-right: 112px solid transparent;
+  border-bottom: 56px solid #c0392b;
+  filter: drop-shadow(0 -2px 0 #000);
+}
+
+/* Труба */
+.house-chimney {
+  position: absolute;
+  top: -28px;
+  right: 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.6s ease 0.4s, transform 0.6s ease 0.4s;
+}
+.house-chimney.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.chimney-body {
+  width: 24px;
+  height: 32px;
+  background: #888;
+  border: 2px solid #000;
+}
+.chimney-smoke {
+  font-size: 18px;
+  animation: float 2s ease-in-out infinite;
+}
+
+/* Флаг */
+.house-flag {
+  position: absolute;
+  top: -60px;
+  left: 46px;
+  display: flex;
+  align-items: flex-start;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.6s ease 0.5s, transform 0.6s ease 0.5s;
+}
+.house-flag.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.flag-pole {
+  width: 4px;
+  height: 52px;
+  background: #aaa;
+  border: 1px solid #000;
+}
+.flag-cloth {
+  width: 32px;
+  height: 22px;
+  background: #7cb640;
+  border: 2px solid #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  animation: wave 1.5s ease-in-out infinite;
+}
+
+/* Фундамент */
+.house-foundation {
+  z-index: 1;
+}
+
+/* Пустой участок */
+.house-empty {
+  position: absolute;
+  top: -30px;
+  font-size: 7px;
+  color: #666;
+  text-align: center;
+  line-height: 2;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+/* Подпись */
+.house-stage-label {
+  margin-top: 10px;
+  font-size: 9px;
+  color: #7cb640;
+  letter-spacing: 1px;
+}
+
+/* Анимации */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-6px); }
+}
+
+@keyframes wave {
+  0%, 100% { transform: skewY(0deg); }
+  50%       { transform: skewY(-8deg); }
+}
